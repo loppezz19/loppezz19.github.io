@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo López Martín - App de Natación 2025</title>
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to bottom, #a0e1ff, #ffffff);
+        color: #333;
+        text-align: center;
+        transition: background 0.5s;
+    }
+
+    header {
+        background-color: #0077b6;
+        color: white;
+        padding: 30px 20px;
+    }
+
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { margin: 5px 0 0 0; font-size: 1.2em; }
+
+    .content {
+        flex: 1;
+    }
+
+    .buttons-container, .pruebas-container {
+        margin: 20px auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 1em;
+        border: none;
+        border-radius: 8px;
+        background-color: #0096c7;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover { background-color: #0077b6; }
+
+    .card {
+        display: none;
+        margin: 20px auto;
+        padding: 20px;
+        width: 250px;
+        background-color: #f0f8ff;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .card.show {
+        display: block;
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .card h3 { margin: 0; color: #023e8a; }
+    .card p { margin: 10px 0 0 0; font-size: 1.2em; }
+    .medalla { font-size: 2em; }
+
+    #volverBtn {
+        display: none;
+        margin-top: 20px;
+        background-color: #ff4d6d;
+    }
+    #volverBtn:hover { background-color: #d00000; }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #0077b6;
+        color: white;
+        font-weight: bold;
+        margin-top: auto;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Pablo López Martín</h1>
+    <p>Club Deportivo Natación Zamora – Temporada 2025/2026</p>
+</header>
+
+<div class="content">
+    <h2>🏊‍♂️ Competiciones de la temporada</h2>
+
+    <div class="buttons-container" id="competicionesContainer">
+        <button data-competicion="jornada1">1️⃣ Jornada clasificatoria de Copa</button>
+        <button data-competicion="jornada2">2️⃣ Jornada clasificatoria de Copa</button>
+    </div>
+
+    <div class="pruebas-container" id="pruebasContainer"></div>
+
+    <button id="volverBtn">⬅ Volver a competiciones</button>
+
+    <div id="card" class="card">
+        <h3 id="prueba"></h3>
+        <p>Tiempo: <span id="tiempo"></span></p>
+        <p class="medalla" id="medalla"></p>
+    </div>
+</div>
+
+<footer>
+    © 2025 Pablo López Martín – CD Natación Zamora<br>
+    2025 Pablo López Martín
+</footer>
+
+<script>
+// Datos de las competiciones y pruebas
+const competiciones = {
+    jornada1: [
+        { prueba: "50 braza", tiempo: "34.48", medalla: "" },
+        { prueba: "800 libre", tiempo: "9.28.9", medalla: "" },
+        { prueba: "50 mariposa", tiempo: "30.50 s", medalla: "" },
+        { prueba: "100 estilos", tiempo: "1:10.99", medalla: "" }
+    ],
+    jornada2: [
+        { prueba: "50 libre", tiempo: "-", medalla: "" },
+        { prueba: "200 libre", tiempo: "-", medalla: "" },
+        { prueba: "1500 libre", tiempo: "-", medalla: "" }
+    ]
+};
+
+const competicionesContainer = document.getElementById('competicionesContainer');
+const pruebasContainer = document.getElementById('pruebasContainer');
+const card = document.getElementById('card');
+const pruebaEl = document.getElementById('prueba');
+const tiempoEl = document.getElementById('tiempo');
+const medallaEl = document.getElementById('medalla');
+const volverBtn = document.getElementById('volverBtn');
+
+document.querySelectorAll('.buttons-container button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const competicion = btn.getAttribute('data-competicion');
+        pruebasContainer.innerHTML = '';
+        competiciones[competicion].forEach(p => {
+            const b = document.createElement('button');
+            b.textContent = p.prueba;
+            b.addEventListener('click', () => {
+                pruebaEl.textContent = p.prueba;
+                tiempoEl.textContent = p.tiempo;
+                medallaEl.textContent = p.medalla;
+                card.style.border = `3px solid ${getColorMedalla(p.medalla)}`;
+                card.classList.add('show');
+            });
+            pruebasContainer.appendChild(b);
+        });
+        competicionesContainer.style.display = 'none';
+        volverBtn.style.display = 'inline-block';
+        card.classList.remove('show');
+    });
+});
+
+volverBtn.addEventListener('click', () => {
+    pruebasContainer.innerHTML = '';
+    competicionesContainer.style.display = 'flex';
+    volverBtn.style.display = 'none';
+    card.classList.remove('show');
+});
+
+function getColorMedalla(medalla) {
+    if(medalla === "🥇") return "gold";
+    if(medalla === "🥈") return "silver";
+    if(medalla === "🥉") return "#cd7f32";
+    return "#0077b6";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
